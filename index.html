@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>My Gallery</h1>
+        <p>A beautiful collection of moments</p>
+    </header>
+
+    <!-- ===== FILTER BUTTONS (BONUS FEATURE) ===== -->
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterImages('all')">All</button>
+        <button class="filter-btn" onclick="filterImages('nature')">Nature</button>
+        <button class="filter-btn" onclick="filterImages('city')">City</button>
+        <button class="filter-btn" onclick="filterImages('animals')">Animals</button>
+    </div>
+
+    <!-- ===== IMAGE GRID ===== -->
+    <div class="gallery" id="gallery">
+
+        <!-- Nature Images -->
+        <div class="gallery-item" data-category="nature" onclick="openLightbox(0)">
+            <img src="images/forest.webp" alt="Forest">
+            <div class="overlay">
+                <span class="overlay-text">Forest</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="nature" onclick="openLightbox(1)">
+            <img src="images/mountain.jpg" alt="Mountain">
+            <div class="overlay">
+                <span class="overlay-text">Mountain</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="nature" onclick="openLightbox(2)">
+            <img src="images/beach.jpg" alt="Beach">
+            <div class="overlay">
+                <span class="overlay-text">Beach</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="nature" onclick="openLightbox(3)">
+            <img src="images/waterfall.jfif" alt="Waterfall">
+            <div class="overlay">
+                <span class="overlay-text">Waterfall</span>
+            </div>
+        </div>
+
+        <!-- City Images -->
+        <div class="gallery-item" data-category="city" onclick="openLightbox(4)">
+            <img src="images/city lights.avif" alt="City Lights">
+            <div class="overlay">
+                <span class="overlay-text">City Lights</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="city" onclick="openLightbox(5)">
+            <img src="images/skyline.jpg" alt="Skyline">
+            <div class="overlay">
+                <span class="overlay-text">Skyline</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="city" onclick="openLightbox(6)">
+            <img src="images/street.jpg" alt="Street">
+            <div class="overlay">
+                <span class="overlay-text">Street</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="city" onclick="openLightbox(7)">
+            <img src="images/bridge.jfif" alt="Bridge">
+            <div class="overlay">
+                <span class="overlay-text">Bridge</span>
+            </div>
+        </div>
+
+        <!-- Animal Images -->
+        <div class="gallery-item" data-category="animals" onclick="openLightbox(8)">
+            <img src="images/lion.webp" alt="Lion">
+            <div class="overlay">
+                <span class="overlay-text">Lion</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="animals" onclick="openLightbox(9)">
+            <img src="images/bird.jfif" alt="Bird">
+            <div class="overlay">
+                <span class="overlay-text">Bird</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="animals" onclick="openLightbox(10)">
+            <img src="images/cat.jpg" alt="Cat">
+            <div class="overlay">
+                <span class="overlay-text">Cat</span>
+            </div>
+        </div>
+
+        <div class="gallery-item" data-category="animals" onclick="openLightbox(11)">
+            <img src="images/fox.jpeg" alt="Fox">
+            <div class="overlay">
+                <span class="overlay-text">Fox</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== LIGHTBOX (POPUP VIEWER) ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay" onclick="closeLightbox()"></div>
+        <div class="lightbox-content">
+
+            <!-- Close button -->
+            <button class="close-btn" onclick="closeLightbox()">✕</button>
+
+            <!-- Previous button -->
+            <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#8249;</button>
+
+            <!-- Image -->
+            <img src="" alt="" id="lightbox-img">
+
+            <!-- Caption -->
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+
+            <!-- Next button -->
+            <button class="nav-btn next-btn" onclick="changeImage(1)">&#8250;</button>
+
+            <!-- Image counter -->
+            <div class="image-counter" id="image-counter"></div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
